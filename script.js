@@ -832,6 +832,141 @@ for (var t = 0; t < topics.length; t++) {
 route();
 
 
+function renderAssistantMarkdown(markdown, container) {
+  container.textContent = "";
+
+  const lines = markdown.split("\n");
+  let index = 0;
+  let currentList = null;
+
+  function addInlineFormatting(element, text) {
+    const pattern = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = pattern.exec(text)) !== null) {
+      element.appendChild(
+        document.createTextNode(text.slice(lastIndex, match.index))
+      );
+
+      const token = match[0];
+      let formatted;
+
+      if (token.startsWith("**")) {
+        formatted = document.createElement("strong");
+        formatted.textContent = token.slice(2, -2);
+      } else if (token.startsWith("`")) {
+        formatted = document.createElement("code");
+        formatted.textContent = token.slice(1, -1);
+      } else {
+        formatted = document.createElement("em");
+        formatted.textContent = token.slice(1, -1);
+      }
+
+      element.appendChild(formatted);
+      lastIndex = pattern.lastIndex;
+    }
+
+    element.appendChild(
+      document.createTextNode(text.slice(lastIndex))
+    );
+  }
+
+  function closeList() {
+    currentList = null;
+  }
+
+  while (index < lines.length) {
+    const line = lines[index].trim();
+
+    if (!line) {
+      closeList();
+      index++;
+      continue;
+    }
+
+    // Code blocks
+    if (line.startsWith("```")) {
+      closeList();
+
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+
+      index++;
+
+      while (
+        index < lines.length &&
+        !lines[index].trim().startsWith("```")
+      ) {
+        code.textContent += lines[index] + "\n";
+        index++;
+      }
+
+      pre.appendChild(code);
+      container.appendChild(pre);
+      index++;
+      continue;
+    }
+
+    // Headings
+    const headingMatch = line.match(/^(#{1,3})\s+(.+)$/);
+
+    if (headingMatch) {
+      closeList();
+
+      const heading = document.createElement(
+        "h" + headingMatch[1].length
+      );
+
+      addInlineFormatting(heading, headingMatch[2]);
+      container.appendChild(heading);
+
+      index++;
+      continue;
+    }
+
+    // Horizontal lines
+    if (/^(-{3,}|\*{3,})$/.test(line)) {
+      closeList();
+      container.appendChild(document.createElement("hr"));
+
+      index++;
+      continue;
+    }
+
+    // Bullet and numbered lists
+    const listMatch = line.match(/^([-*]|\d+\.)\s+(.+)$/);
+
+    if (listMatch) {
+      const isNumbered = /^\d+\./.test(listMatch[1]);
+      const listType = isNumbered ? "ol" : "ul";
+
+      if (!currentList || currentList.tagName.toLowerCase() !== listType) {
+        closeList();
+        currentList = document.createElement(listType);
+        container.appendChild(currentList);
+      }
+
+      const item = document.createElement("li");
+      addInlineFormatting(item, listMatch[2]);
+      currentList.appendChild(item);
+
+      index++;
+      continue;
+    }
+
+    // Regular paragraphs
+    closeList();
+
+    const paragraph = document.createElement("p");
+    addInlineFormatting(paragraph, line);
+    container.appendChild(paragraph);
+
+    index++;
+  }
+}
+
+
 // ERRORGUIDE AI ASSISTANT
 document.getElementById("analyzeBtn").addEventListener("click", async function () {
   const language = document.getElementById("languageSelect").value;
@@ -871,7 +1006,7 @@ document.getElementById("analyzeBtn").addEventListener("click", async function (
       throw new Error(data.error || "Something went wrong.");
     }
 
-    answerBox.textContent = data.answer;
+    renderAssistantMarkdown(data.answer, answerBox);
 
   } catch (error) {
     answerBox.textContent =
