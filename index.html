@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ErrorGuide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Lora:wght@600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="home">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#home">⌘ ErrorGuide</a>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#guides">Guides</a>
+        <a href="#saved">Saved</a>
+        <a href="#assistant">AI Assistant</a>
+        <a href="#premium">ErrorGuide+</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page">
+      <div class="wrap">
+        <div class="eyebrow">Your Programming Error Guide</div>
+
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Less stuck:<br>More learning.</h1>
+            <p>Simple explanations and fixes for common Java and C# errors.</p>
+          </div>
+
+          <svg class="hero-art" viewBox="0 0 240 170" width="240" height="170" aria-hidden="true">
+            <circle cx="115" cy="78" r="70" fill="#fdf0a0" opacity=".8"/>
+            <rect x="30" y="30" width="150" height="100" rx="10" fill="#fff" stroke="#2b52a0" stroke-width="5"/>
+            <g fill="none" stroke="#2b52a0" stroke-width="5" stroke-linecap="round">
+              <path d="M78 73 A38 38 0 0 1 132 73"/>
+              <path d="M88 84 A24 24 0 0 1 122 84"/>
+              <path d="M98 94 A10 10 0 0 1 112 94"/>
+            </g>
+            <circle cx="105" cy="106" r="3.5" fill="#2b52a0"/>
+            <path d="M2 138 L208 138 L198 150 L12 150 Z" fill="#2b52a0"/>
+            <circle cx="190" cy="32" r="22" fill="#2b52a0"/>
+            <path d="M180 33 l7 8 l14 -17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h2 class="section-title">Find your topic</h2>
+
+        <div class="topics">
+          <button class="topic" data-topic="java"><span class="dot">☕</span>Java Errors</button>
+          <button class="topic" data-topic="csharp"><span class="dot">#</span>C# Errors</button>
+          <button class="topic" data-topic="all"><span class="dot">⌘</span>All Errors</button>
+        </div>
+
+        <div class="row-head">
+          <h2 class="section-title">Common errors</h2>
+          <a class="see-all" href="#guides">See all →</a>
+        </div>
+
+        <div class="err-grid three" id="homeErrors"></div>
+
+        <p class="foot">✧ Every fix is a new skill. You’ve got this.</p>
+      </div>
+    </section>
+
+    <!-- PAGE 2: GUIDES LIST -->
+    <section id="page-guides" class="page">
+      <div class="wrap">
+        <div class="eyebrow">The Troubleshooting Toolkit</div>
+        <h1 class="page-title">Find the programming error.</h1>
+        <p class="page-sub">Use the examples and steps to fix Java and C# errors.</p>
+
+        <div class="browse-label">Browse by category</div>
+
+        <div class="chips">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="java">Java</button>
+          <button class="chip" data-cat="csharp">C#</button>
+          <button class="chip" data-cat="syntax">Syntax</button>
+          <button class="chip" data-cat="logic">Logic</button>
+          <button class="chip" data-cat="runtime">Runtime</button>
+        </div>
+
+        <div class="row-head count-row">
+          <div class="count" id="guideCount">21 programming error guides</div>
+          <span class="popular">Popular ⚑</span>
+        </div>
+
+        <div class="err-grid two" id="guideList"></div>
+
+        <p class="foot">Based on the Common Java Errors and Common C# Errors guides.</p>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SAVED -->
+    <section id="page-saved" class="page">
+      <div class="wrap">
+        <div class="eyebrow">Your Saved Guides</div>
+        <h1 class="page-title">Saved for later.</h1>
+        <p class="page-sub">Everything you save shows up here.</p>
+
+        <div class="count saved-count" id="savedCount">0 saved guides</div>
+        <div class="err-grid two" id="savedList"></div>
+
+        <div class="saved-empty" id="savedEmpty">
+          You haven’t saved any guides yet.<br>
+          <a href="#guides">Browse guides →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: AI ASSISTANT -->
+    <section id="page-assistant" class="page">
+      <div class="wrap">
+        <div class="eyebrow">Your Programming Helper</div>
+
+        <h1 class="page-title">Let's solve your code.</h1>
+
+        <p class="page-sub">
+          Paste your Java or C# code, and let the AI Assistant
+          help you understand and fix your programming errors.
+        </p>
+
+        <div class="assistant-panel">
+          <label for="languageSelect">Programming Language</label>
+
+          <select id="languageSelect">
+            <option value="Java">Java</option>
+            <option value="C#">C#</option>
+          </select>
+
+          <label for="problemInput">What problem are you experiencing? (Optional)</label>
+
+          <textarea
+            id="problemInput"
+            placeholder="Describe the error or problem you're experiencing..."
+            rows="3"
+          ></textarea>
+
+          <label for="codeInput">Your Code</label>
+
+          <textarea
+            id="codeInput"
+            placeholder="Paste your Java or C# code here..."
+            rows="10"
+          ></textarea>
+
+          <button id="analyzeBtn" type="button">
+            Analyze My Code →
+          </button>
+
+          <p class="assistant-note">
+            Your code will be analyzed to help you understand the error
+            and learn how to correct it.
+          </p>
+        </div>
+
+        <div id="assistantResult" class="assistant-result" hidden>
+          <h2>Analysis Result</h2>
+          <div id="assistantAnswer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: GUIDE DETAIL -->
+    <section id="page-detail" class="page">
+      <div class="wrap" id="detailContent"></div>
+    </section>
+
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="quiz.js"></script>
+  <script src="premium.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
